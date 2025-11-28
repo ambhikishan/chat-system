@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Spring Boot Chat</title>
+</head>
+<body>
+<h2>Spring Boot WebSocket</h2>
+<input type="text" id="message" placeholder="Type here...">
+<button onclick="send()">Send</button>
+<ul id="responses"></ul>
+
+<script>
+    var ws = new WebSocket("ws://192.168.1.8:8080/chat");
+
+    ws.onmessage = function(event) {
+        var responses = document.getElementById("responses");
+        var li = document.createElement("li");
+        li.appendChild(document.createTextNode(event.data));
+        responses.appendChild(li);
+    };
+
+    function send() {
+        var input = document.getElementById("message");
+        ws.send(input.value);
+        input.value = "";
+    }
+</script>
+</body>
+</html>
